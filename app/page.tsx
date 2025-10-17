@@ -18,13 +18,6 @@ import ApiKeyRequestForm from "@/components/api-key-form";
 export default function Home() {
     const [email, setEmail] = useState("");
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        console.log("Email submitted:", email);
-        alert("Thanks for your interest! We'll be in touch soon.");
-        setEmail("");
-    };
-
     const features = [
         {
             icon: <Zap className="w-6 h-6" />,

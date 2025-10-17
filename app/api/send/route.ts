@@ -4,11 +4,13 @@ export async function POST(req: Request) {
     try {
         const body = await req.json();
 
-        const response = await fetch("https://dev-send-api.vercel.app/send", {
+        const apiUrl = `${process.env.DEVSEND_API_URL}/send`;
+
+        const response = await fetch(apiUrl, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${process.env.DEVSEND_API_KEY || ""}`,
+                Authorization: `Bearer ${process.env.DEVSEND_API_KEY}`,
             },
             body: JSON.stringify(body),
         });
@@ -19,9 +21,7 @@ export async function POST(req: Request) {
         console.error("Proxy error:", err);
 
         const message =
-            err instanceof Error
-                ? err.message
-                : "Proxy failed to connect";
+            err instanceof Error ? err.message : "Proxy failed to connect";
 
         return NextResponse.json(
             { success: false, error: message },
